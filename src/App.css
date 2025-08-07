@@ -1,38 +1,576 @@
-.App {
-  text-align: center;
+/* Ultra-Futuristic Quantum Quote Generator */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Exo 2', sans-serif;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(120, 0, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(255, 0, 150, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
   min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Neural network grid background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(6, 255, 165, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 255, 165, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+  z-index: -2;
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* Holographic background effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    conic-gradient(from 0deg at 50% 50%, 
+      transparent 0deg, 
+      rgba(6, 255, 165, 0.1) 60deg, 
+      transparent 120deg, 
+      rgba(0, 212, 255, 0.1) 180deg, 
+      transparent 240deg, 
+      rgba(255, 0, 150, 0.1) 300deg, 
+      transparent 360deg);
+  animation: hologramRotate 30s linear infinite;
+  z-index: -1;
+}
+
+@keyframes hologramRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+main {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
 }
 
-.App-link {
-  color: #61dafb;
+/* Quantum container with advanced glassmorphism */
+.quote-container {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.1) 0%, 
+      rgba(255, 255, 255, 0.05) 50%, 
+      rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 4rem 5rem;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 
+    0 35px 65px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 100px rgba(6, 255, 165, 0.1);
+  animation: quantumFloat 8s ease-in-out infinite;
+  overflow: hidden;
 }
 
-@keyframes App-logo-spin {
-  from {
+@keyframes quantumFloat {
+  0%, 100% { 
+    transform: translateY(0px) rotateX(0deg); 
+    box-shadow: 
+      0 35px 65px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 0 100px rgba(6, 255, 165, 0.1);
+  }
+  50% { 
+    transform: translateY(-15px) rotateX(2deg); 
+    box-shadow: 
+      0 50px 80px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 0 150px rgba(6, 255, 165, 0.2);
+  }
+}
+
+/* Advanced holographic border */
+.quote-container::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: 
+    linear-gradient(45deg, 
+      #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #ff006e, #8338ec, #3a86ff, #06ffa5);
+  border-radius: 33px;
+  z-index: -1;
+  animation: hologramBorder 4s linear infinite;
+  background-size: 400% 400%;
+  filter: blur(1px);
+}
+
+@keyframes hologramBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Inner glow effect */
+.quote-container::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: linear-gradient(135deg, 
+    rgba(6, 255, 165, 0.1) 0%, 
+    rgba(0, 212, 255, 0.1) 50%, 
+    rgba(255, 0, 150, 0.1) 100%);
+  border-radius: 28px;
+  z-index: -1;
+  animation: innerGlow 6s ease-in-out infinite;
+}
+
+@keyframes innerGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Quantum ID with data visualization */
+.quote-id {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #06ffa5;
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  position: relative;
+  animation: dataPulse 3s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(6, 255, 165, 0.8);
+}
+
+.quote-id::before {
+  content: 'QUANTUM_ID:';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: rgba(6, 255, 165, 0.6);
+  letter-spacing: 2px;
+}
+
+@keyframes dataPulse {
+  0%, 100% { 
+    opacity: 0.8; 
+    text-shadow: 0 0 20px rgba(6, 255, 165, 0.8);
+  }
+  50% { 
+    opacity: 1; 
+    text-shadow: 0 0 30px rgba(6, 255, 165, 1), 0 0 40px rgba(6, 255, 165, 0.5);
+  }
+}
+
+/* Holographic quote text */
+.quote-text {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 4rem;
+  text-shadow: 
+    0 0 30px rgba(255, 255, 255, 0.5),
+    0 0 60px rgba(6, 255, 165, 0.3);
+  position: relative;
+  animation: hologramText 5s ease-in-out infinite;
+  background: linear-gradient(135deg, #ffffff 0%, #06ffa5 50%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes hologramText {
+  0%, 100% { 
+    filter: hue-rotate(0deg) brightness(1);
+    text-shadow: 
+      0 0 30px rgba(255, 255, 255, 0.5),
+      0 0 60px rgba(6, 255, 165, 0.3);
+  }
+  50% { 
+    filter: hue-rotate(30deg) brightness(1.2);
+    text-shadow: 
+      0 0 40px rgba(255, 255, 255, 0.7),
+      0 0 80px rgba(6, 255, 165, 0.5),
+      0 0 120px rgba(0, 212, 255, 0.3);
+  }
+}
+
+/* Quantum quote marks */
+.quote-text::before,
+.quote-text::after {
+  content: '"';
+  font-size: 5rem;
+  background: linear-gradient(135deg, #06ffa5, #00d4ff, #ff006e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: absolute;
+  opacity: 0.8;
+  animation: quantumQuote 4s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(6, 255, 165, 0.8);
+}
+
+.quote-text::before {
+  top: -1.5rem;
+  left: -3rem;
+}
+
+.quote-text::after {
+  bottom: -2.5rem;
+  right: -3rem;
+}
+
+@keyframes quantumQuote {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+    filter: hue-rotate(0deg);
+  }
+  50% { 
+    transform: translateY(-10px) rotate(10deg) scale(1.1);
+    filter: hue-rotate(180deg);
+  }
+}
+
+/* Ultra-futuristic generate button */
+.generate-btn {
+  background: 
+    linear-gradient(135deg, 
+      #06ffa5 0%, 
+      #00d4ff 25%, 
+      #ff006e 50%, 
+      #8338ec 75%, 
+      #06ffa5 100%);
+  border: none;
+  border-radius: 60px;
+  padding: 1.2rem 3rem;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0a0a0a;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    0 15px 35px rgba(6, 255, 165, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 50px rgba(6, 255, 165, 0.3);
+  animation: quantumButton 3s ease-in-out infinite;
+  background-size: 300% 300%;
+}
+
+.generate-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 
+    0 25px 50px rgba(6, 255, 165, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 80px rgba(6, 255, 165, 0.5);
+  background-position: 100% 100%;
+}
+
+.generate-btn:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes quantumButton {
+  0%, 100% { 
+    background-position: 0% 50%;
+    box-shadow: 
+      0 15px 35px rgba(6, 255, 165, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 0 50px rgba(6, 255, 165, 0.3);
+  }
+  50% { 
+    background-position: 100% 50%;
+    box-shadow: 
+      0 20px 40px rgba(6, 255, 165, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 0 60px rgba(6, 255, 165, 0.4);
+  }
+}
+
+/* Advanced button hover effects */
+.generate-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent);
+  transition: left 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.generate-btn:hover::before {
+  left: 100%;
+}
+
+.generate-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, 
+    transparent, 
+    rgba(6, 255, 165, 0.3), 
+    transparent, 
+    rgba(0, 212, 255, 0.3), 
+    transparent);
+  animation: buttonRotate 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.generate-btn:hover::after {
+  opacity: 1;
+}
+
+@keyframes buttonRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Enhanced loading state */
+.loading {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.loading .quote-container {
+  animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { 
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% { 
+    transform: scale(1.02);
+    filter: brightness(1.1);
+  }
+}
+
+.loading .generate-btn {
+  animation: quantumLoading 1s linear infinite;
+  background: linear-gradient(135deg, #06ffa5, #00d4ff, #06ffa5);
+  background-size: 200% 200%;
+}
+
+@keyframes quantumLoading {
+  0% { 
     transform: rotate(0deg);
+    background-position: 0% 50%;
   }
-  to {
+  100% { 
     transform: rotate(360deg);
+    background-position: 100% 50%;
   }
+}
+
+/* Advanced particle system */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: quantumParticle 20s linear infinite;
+  box-shadow: 0 0 20px currentColor;
+}
+
+.particle:nth-child(odd) {
+  background: radial-gradient(circle, #06ffa5, transparent);
+  color: #06ffa5;
+}
+
+.particle:nth-child(even) {
+  background: radial-gradient(circle, #00d4ff, transparent);
+  color: #00d4ff;
+}
+
+@keyframes quantumParticle {
+  0% {
+    transform: translateY(100vh) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(90vh) translateX(10px) scale(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(10vh) translateX(-10px) scale(1);
+  }
+  100% {
+    transform: translateY(-100px) translateX(20px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Energy field effect */
+.energy-field {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at center, 
+      transparent 0%, 
+      rgba(6, 255, 165, 0.05) 30%, 
+      transparent 70%);
+  animation: energyPulse 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes energyPulse {
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.3;
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+/* Responsive design with enhanced mobile experience */
+@media (max-width: 768px) {
+  .quote-container {
+    padding: 3rem 2rem;
+    margin: 1rem;
+    border-radius: 25px;
+  }
+  
+  .quote-text {
+    font-size: 2.2rem;
+  }
+  
+  .quote-text::before,
+  .quote-text::after {
+    font-size: 4rem;
+  }
+  
+  .quote-text::before {
+    left: -2rem;
+  }
+  
+  .quote-text::after {
+    right: -2rem;
+  }
+  
+  .generate-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+  }
+  
+  .quote-id {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-container {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .quote-text {
+    font-size: 1.8rem;
+  }
+  
+  .generate-btn {
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+  }
+  
+  .quote-id {
+    font-size: 0.8rem;
+  }
+}
+
+/* Custom scrollbar with quantum theme */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #06ffa5, #00d4ff, #ff006e);
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #00ffb3, #00e6ff, #ff1a8c);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(6, 255, 165, 0.3);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: rgba(6, 255, 165, 0.3);
+  color: #ffffff;
 }
